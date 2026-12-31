@@ -1,0 +1,241 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Caveat:wght@500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    padding: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Sans', sans-serif;
+    color: #594b60;
+    background:
+        radial-gradient(circle at 10% 15%, #ffd5df 0, transparent 28%),
+        radial-gradient(circle at 90% 15%, #dcd1ff 0, transparent 28%),
+        radial-gradient(circle at 80% 90%, #fff0b9 0, transparent 30%),
+        radial-gradient(circle at 10% 90%, #ccebdc 0, transparent 28%),
+        #f9eff5;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 760px;
+    min-height: 580px;
+    padding: 65px 45px;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.78);
+    border: 2px solid white;
+    border-radius: 32px;
+    box-shadow: 0 25px 80px rgba(135, 102, 150, 0.16);
+    backdrop-filter: blur(12px);
+}
+
+/* Decorative background circles */
+
+.container::before,
+.container::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.container::before {
+    width: 180px;
+    height: 180px;
+    background: #fbd5e2;
+    opacity: 0.45;
+    top: -90px;
+    left: -65px;
+}
+
+.container::after {
+    width: 160px;
+    height: 160px;
+    background: #dcd4fa;
+    opacity: 0.5;
+    bottom: -85px;
+    right: -60px;
+}
+
+.screen {
+    position: relative;
+    z-index: 1;
+    animation: appear 0.65s ease;
+}
+
+.hidden {
+    display: none;
+}
+
+.decoration {
+    color: #c18bc0;
+    font-size: 34px;
+    margin-bottom: 25px;
+    animation: float 3s ease-in-out infinite;
+}
+
+.eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #aa83ae;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 7vw, 60px);
+    line-height: 1.25;
+    font-weight: 500;
+    color: #65516f;
+}
+
+h1 span {
+    color: #d58da8;
+    font-style: italic;
+}
+
+.intro {
+    max-width: 420px;
+    margin: 25px auto;
+    font-size: 14px;
+    line-height: 2;
+    color: #887b91;
+}
+
+button {
+    padding: 16px 30px;
+    border: none;
+    border-radius: 40px;
+    background: linear-gradient(120deg, #e8a5bd, #b99ce0);
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 7px 20px #c39cc04a;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px #c39cc060;
+}
+
+.bottom-note {
+    margin-top: 55px;
+    font-family: 'Caveat', cursive;
+    font-size: 20px;
+    color: #bc91a9;
+}
+
+/* Name entry */
+
+input {
+    display: block;
+    width: 100%;
+    max-width: 370px;
+    margin: 30px auto 15px;
+    padding: 17px 20px;
+    border: 2px solid #ead9eb;
+    border-radius: 18px;
+    background: #fffafd;
+    outline: none;
+    color: #65516f;
+    text-align: center;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+input:focus {
+    border-color: #c49bdc;
+    box-shadow: 0 0 0 4px #eadcf5;
+}
+
+input::placeholder {
+    color: #b8a9bb;
+}
+
+#errorMessage {
+    color: #c36f87;
+    font-size: 13px;
+    margin-top: 18px;
+    min-height: 20px;
+}
+
+.back-button {
+    display: block;
+    margin: 30px auto 0;
+    background: transparent;
+    color: #a77d9f;
+    box-shadow: none;
+}
+
+.back-button:hover {
+    background: #f8edf7;
+    box-shadow: none;
+}
+
+/* Letter display */
+
+.letter-frame {
+    width: 100%;
+    max-width: 450px;
+    margin: 30px auto;
+    padding: 14px;
+    background: linear-gradient(135deg, #fff, #fff5fa);
+    border: 2px solid #f0dce9;
+    border-radius: 12px;
+    box-shadow: 0 15px 35px #a98caa25;
+}
+
+.letter-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+    50% {
+        transform: translateY(-10px) rotate(5deg);
+    }
+}
+
+@media (max-width: 550px) {
+    body {
+        padding: 15px;
+    }
+
+    .container {
+        min-height: 520px;
+        padding: 55px 22px;
+        border-radius: 25px;
+    }
+}
